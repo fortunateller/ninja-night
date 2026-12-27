@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>忍者之夜 · 线上桌游界面设计</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <!--
+  THESIS: A hidden-identity game experienced around one moonlit paper-cut table.
+  OWN-WORLD: indigo ink, worn ivory, matte bronze, cut-paper silhouettes; public facts and private cards have distinct spaces.
+  STORY: enter with a room code, gather friends, draft, take turns, and survive the night.
+  FIRST VIEWPORT: phase order above seven visible seats, one focused action, private cards below, public record at right.
+  FORM: an offline design prototype with a playable interaction sample and original concept illustrations.
+  -->
+  <header class="topbar">
+    <button class="wordmark" type="button" data-page="home" aria-label="忍者之夜，首页">
+      <span class="wordmark-mark" aria-hidden="true"><i></i></span>
+      <span><strong>忍者之夜</strong><small>NIGHT OF THE NINJA</small></span>
+    </button>
+    <nav class="main-nav" aria-label="设计页面">
+      <button type="button" data-page="home">首页</button>
+      <button type="button" data-page="lobby">房间</button>
+      <button type="button" data-page="draft">轮选</button>
+      <button type="button" data-page="game" aria-current="page">对局桌</button>
+      <button type="button" data-page="result">轮末结算</button>
+      <button type="button" data-page="art">卡牌图鉴</button>
+    </nav>
+    <span class="preview-label"><i></i> 界面设计样稿</span>
+  </header>
+
+  <main>
+    <section class="page home-page" id="home" hidden aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-content">
+          <h1 id="home-title">忍者之夜</h1>
+          <p class="hero-english">NIGHT OF THE NINJA</p>
+          <div class="hero-rule"></div>
+          <p class="hero-line">月色之下，谁是同袍？</p>
+          <p class="hero-description">暗藏身份，轮选忍术，探查对手。<br>让你的阵营熬过这一夜。</p>
+          <div class="hero-facts"><span>4–11 人</span><span>秘密身份</span><span>实时桌游</span></div>
+          <div class="join-box">
+            <button class="button primary large" type="button" data-page="lobby">创建房间 <span class="arrow" aria-hidden="true"></span></button>
+            <form id="join-form" class="join-form">
+              <label for="join-code">房间码</label>
+              <div><input id="join-code" name="code" placeholder="输入 6 位房间码" maxlength="6" autocomplete="off" spellcheck="false"><button class="button secondary" type="submit">加入</button></div>
+              <p class="form-feedback" id="join-feedback" aria-live="polite"></p>
+            </form>
+          </div>
+          <button class="text-button" type="button" data-page="art">先了解忍者牌 <span class="arrow" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="home-foot"><span>建立私人房间，邀请你的朋友。</span><a href="../RULES.md">查阅已确认规则</a></div>
+    </section>
+
+    <section class="page lobby-page" id="lobby" hidden aria-labelledby="lobby-title">
+      <div class="lobby-heading">
+        <div><span class="small-label">等待开局</span><h1 id="lobby-title">月下集结</h1><p>所有人准备后，由房主开启第一夜。</p></div>
+        <div class="room-invite"><span>房间码</span><strong class="room-code" id="lobby-code">6F9K2A</strong><button class="button secondary small" id="copy-code" type="button">复制</button><small id="copy-feedback" aria-live="polite"></small></div>
+      </div>
+      <div class="lobby-grid">
+        <section class="lobby-seats" aria-label="座位列表">
+          <div class="section-heading"><h2>座位</h2><span>7 / 11 人</span></div>
+          <ul class="lobby-list">
+            <li><span class="avatar a1"></span><div><strong>桥影</strong><small>01 号座 · 房主</small></div><span class="ready"><i></i> 已准备</span></li>
+            <li><span class="avatar a2"></span><div><strong>雨笠</strong><small>02 号座</small></div><span class="ready"><i></i> 已准备</span></li>
+            <li><span class="avatar a3"></span><div><strong>井月</strong><small>03 号座</small></div><span class="ready"><i></i> 已准备</span></li>
+            <li><span class="avatar a4"></span><div><strong>枫匠</strong><small>04 号座</small></div><span class="ready"><i></i> 已准备</span></li>
+            <li><span class="avatar a5"></span><div><strong>鹤鸣</strong><small>05 号座</small></div><span class="ready"><i></i> 已准备</span></li>
+            <li><span class="avatar a6"></span><div><strong>烟岚</strong><small>06 号座</small></div><span class="ready"><i></i> 已准备</span></li>
+            <li class="self-row"><span class="avatar a7"></span><div><strong>你</strong><small>07 号座</small></div><span class="not-ready" id="my-ready-status">未准备</span></li>
+          </ul>
+          <div class="empty-seats"><span class="empty-seat">08</span><span class="empty-seat">09</span><span class="empty-seat">10</span><span class="empty-seat">11</span><span>可继续邀请 4 人</span></div>
+        </section>
+        <aside class="room-setting">
+          <div class="setting-illustration"><img src="art/courtyard.webp" alt="" ></div>
+          <h2>本局设置</h2>
+          <dl><div><dt>模式</dt><dd>经典多人</dd></div><div><dt>当前阵营配置</dt><dd>3 莲族 · 3 鹤族 · 1 浪人</dd></div><div><dt>目标荣誉</dt><dd>10 点</dd></div><div><dt>行动限时</dt><dd>45 秒</dd></div></dl>
+          <div class="ready-note"><strong id="ready-count">6 / 7</strong> 位玩家已准备</div>
+          <button class="button primary full" id="ready-button" type="button" aria-pressed="false">准备</button>
+          <button class="text-button" type="button" data-page="draft">查看开局后的轮选样稿 <span class="arrow" aria-hidden="true"></span></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page draft-page" id="draft" hidden aria-labelledby="draft-title">
+      <div class="draft-heading"><div><span class="small-label">第 2 夜 · 忍者牌轮选</span><h1 id="draft-title">取一张，传两张</h1><p id="draft-instruction">选取一张忍者牌保留，剩余两张交给左边的玩家。</p></div><div class="draft-status"><span id="draft-round">第一次轮选 / 2</span><strong>5 / 7 <small>已锁定</small></strong></div></div>
+      <div class="draft-layout">
+        <section class="draft-board" aria-label="选择一张忍者牌">
+          <div class="draft-deal" id="draft-deal"><span id="draft-deal-label">你收到的 3 张牌</span><span class="lock-label"><i class="lock-icon"></i> 仅自己可见</span></div>
+          <div class="draft-options" id="draft-options"></div>
+          <div class="draft-action" id="draft-action"><span id="draft-selection">已选择秘术师 03</span><button id="commit-draft" class="button primary" type="button">确认保留并传牌 <span class="arrow" aria-hidden="true"></span></button></div>
+          <div class="draft-finished" id="draft-finished" hidden><h2>轮选完成</h2><p>样例手牌已选定，随后将进入夜间行动。</p><button type="button" class="button primary" data-page="game">查看夜间行动样稿 <span class="arrow" aria-hidden="true"></span></button><button type="button" class="text-button" id="restart-draft">重新预览轮选</button></div>
+        </section>
+        <aside class="draft-side"><h2>你的保留牌</h2><p>每次只选择一张忍者牌。</p><div class="kept-slots" id="kept-slots"><div>第一张</div><div>第二张</div></div><div class="pass-flow" id="draft-pass-flow"><span class="avatar a7"></span><div><span>07 · 你</span><span class="flow-arrow"></span></div><span class="avatar a1"></span></div><p id="draft-pass-note">向下一座（01 桥影）传递未保留的牌。</p><div class="draft-house"><img src="art/lotus.png" alt="莲族徽记"><div><span>我的秘密身份</span><strong>莲族 · 2 阶</strong></div></div></aside>
+      </div>
+    </section>
+
+    <section class="page game-page" id="game" aria-label="秘术师行动场景">
+      <div class="match-header">
+        <div class="match-room"><span class="small-label">房间 <b>6F9K2A</b> · 7 人</span><h1>第 2 夜</h1></div>
+        <ol class="phase-track" aria-label="夜间阶段">
+          <li class="phase done"><span class="phase-number">01</span><span>密探</span><i></i></li>
+          <li class="phase active" aria-current="step"><span class="phase-number">02</span><span>秘术师</span><i></i></li>
+          <li class="phase"><span class="phase-number">03</span><span>诡术师</span><i></i></li>
+          <li class="phase"><span class="phase-number">04</span><span>盲刺客</span><i></i></li>
+          <li class="phase"><span class="phase-number">05</span><span>影忍</span><i></i></li>
+        </ol>
+        <div class="match-timer"><span>本次行动剩余</span><strong>00:26</strong></div>
+      </div>
+
+      <div class="game-layout">
+        <div class="play-column">
+          <section class="table-scene" aria-label="公共桌面，选择查验对象">
+            <div class="table-line" aria-hidden="true"></div>
+            <div class="action-center">
+              <span class="turn-label"><i></i> 秘术师 03 · 你的行动</span>
+              <h2 id="center-title">选择一名玩家</h2>
+              <p id="center-copy">查看其身份和一张忍者牌</p>
+              <div class="center-target" id="center-target">已选择 02 号座 · 雨笠</div>
+            </div>
+            <div class="seats" id="table-seats">
+              <button class="seat seat-one" type="button" data-seat="1" aria-pressed="false"><span class="avatar a1"></span><span class="seat-text"><small>01 号座</small><strong>桥影</strong><span><i class="honor-icon"></i> 2 枚荣誉</span></span></button>
+              <button class="seat seat-two selected" type="button" data-seat="2" aria-pressed="true"><span class="avatar a2"></span><span class="seat-text"><small>02 号座</small><strong>雨笠</strong><span><i class="honor-icon"></i> 1 枚荣誉</span></span><span class="selected-notch" aria-hidden="true"></span></button>
+              <button class="seat seat-three" type="button" data-seat="3" aria-pressed="false"><span class="avatar a3"></span><span class="seat-text"><small>03 号座</small><strong>井月</strong><span><i class="honor-icon"></i> 2 枚荣誉</span></span></button>
+              <button class="seat seat-four" type="button" data-seat="4" aria-pressed="false"><span class="avatar a4"></span><span class="seat-text"><small>04 号座</small><strong>枫匠</strong><span><i class="honor-icon"></i> 0 枚荣誉</span></span></button>
+              <button class="seat seat-five" type="button" data-seat="5" aria-pressed="false"><span class="avatar a5"></span><span class="seat-text"><small>05 号座</small><strong>鹤鸣</strong><span><i class="honor-icon"></i> 1 枚荣誉</span></span></button>
+              <button class="seat seat-six" type="button" data-seat="6" aria-pressed="false"><span class="avatar a6"></span><span class="seat-text"><small>06 号座</small><strong>烟岚</strong><span><i class="honor-icon"></i> 1 枚荣誉</span></span></button>
+              <div class="seat seat-self"><span class="avatar a7"></span><span class="seat-text"><small>07 号座 · 你</small><strong>正在行动</strong><span><i class="honor-icon"></i> 1 枚荣誉</span></span></div>
+            </div>
+            <div class="table-caption"><span class="live-dot"></span> 7 人存活 <span>·</span> 座位按顺时针传牌</div>
+          </section>
+
+          <section class="private-area" aria-label="私人信息与操作">
+            <div class="identity-block">
+              <div class="section-label"><span>我的身份</span><span class="lock-label"><i class="lock-icon"></i> 私有</span></div>
+              <div class="house-card lotus-card mini-house">
+                <img src="art/lotus.png" alt="莲族徽记">
+                <strong>莲族</strong><span>2 阶</span>
+                <div class="house-score">荣誉 <b>4</b> / 10</div>
+              </div>
+            </div>
+            <div class="hand-block">
+              <div class="section-label"><span>我的忍者牌</span><span>2 张</span></div>
+              <div class="hand-cards">
+                <article class="ninja-card small-card playing mystic-card"><div class="card-picture"><img src="art/mystic.webp" alt="秘术师剪纸插画"><span class="card-rank">3</span></div><div class="card-text"><strong>秘术师</strong><small>本次行动已亮出</small></div></article>
+                <article class="ninja-card small-card shinobi-card"><div class="card-picture"><img src="art/shinobi.webp" alt="影忍剪纸插画"><span class="card-rank">5</span></div><div class="card-text"><strong>影忍</strong><small>等待影忍阶段</small></div></article>
+              </div>
+            </div>
+            <div class="current-action" id="current-action">
+              <div class="section-label"><span>技能结算</span><span>秘术师 · 03</span></div>
+              <div id="action-choice">
+                <div class="target-summary"><span>查验对象</span><strong id="action-target">雨笠 <small>02 号座</small></strong></div>
+                <p>你将私下获得其当前阵营牌与随机一张剩余手牌。</p>
+                <button class="button primary full" id="confirm-target" type="button">确认查验 <span class="arrow" aria-hidden="true"></span></button>
+              </div>
+              <div class="private-result" id="private-result" hidden aria-live="polite">
+                <div class="private-result-line"><span class="lock-label"><i class="lock-icon"></i> 仅你可见</span><button type="button" class="text-button" id="reset-target">重置样例</button></div>
+                <strong id="private-target">雨笠</strong><div class="intel-result" id="intel-result"></div>
+                <p>你可以在聊天中分享情报，也可以选择隐瞒。</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="record-panel" aria-label="公开记录和聊天">
+          <div class="record-header"><h2>桌面记录</h2><span><i class="live-dot"></i> 公开</span></div>
+          <div class="record-tabs"><button type="button" data-record="events" aria-pressed="true">行动记录</button><button type="button" data-record="chat" aria-pressed="false">聊天 <span class="chat-count">2</span></button></div>
+          <div class="record-pane" id="events-pane">
+            <ol class="event-list" id="event-list">
+              <li><span class="event-time">00:00</span><div><strong>第 2 夜开始</strong><p>所有身份已重新分配。</p></div></li>
+              <li><span class="event-time">00:38</span><div><strong>第一次轮选完成</strong><p>剩余两张牌向左传递。</p></div></li>
+              <li><span class="event-time">01:02</span><div><strong>第二次轮选完成</strong><p>所有人已获得两张忍者牌。</p></div></li>
+              <li><span class="event-time">01:28</span><div><strong>雨笠 · 密探 02</strong><p>完成一次身份探查。</p></div></li>
+              <li class="event-current"><span class="event-time">01:49</span><div><strong>秘术师阶段</strong><p>07 号座亮出秘术师 03，等待结算。</p></div></li>
+            </ol>
+            <div class="record-note"><i class="lock-icon"></i><span>查验的身份和手牌只有技能使用者可见。</span></div>
+          </div>
+          <div class="record-pane chat-pane" id="chat-pane" hidden>
+            <div class="chat-list" id="chat-list"><div><strong>桥影</strong><p>我觉得 03 号比较可靠。</p></div><div><strong>烟岚</strong><p>看完再决定要不要信你。</p></div></div>
+            <form id="chat-form" class="chat-form"><label class="visually-hidden" for="chat-input">聊天消息</label><input id="chat-input" placeholder="向全桌发言…" maxlength="120"><button type="submit" class="button secondary small">发送</button></form>
+          </div>
+          <div class="record-footer"><span>轮次结算后会自动更新荣誉。</span><button class="text-button" type="button" data-page="result">查看结算样稿 <span class="arrow" aria-hidden="true"></span></button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page result-page" id="result" hidden aria-labelledby="result-title">
+      <div class="result-banner">
+        <img src="art/lotus.png" alt="莲族徽记">
+        <div><span>第 2 夜 · 轮末结算</span><h1 id="result-title">莲族获胜</h1><p>莲族的 1 阶成员仍然存活，高于鹤族的 2 阶。</p></div>
+        <div class="personal-score"><span>你的荣誉</span><strong>7<small> / 10</small></strong><span class="reward-detail">本轮 +3 点</span><div class="score-bar"><i></i></div></div>
+      </div>
+      <div class="result-grid">
+        <section class="survivors"><h2>存活阶位比较</h2><div class="comparison-row"><span>莲族</span><div><span class="rank-token lotus-token">1 阶 <small>井月</small></span></div><strong class="winner-word">胜出</strong></div><div class="comparison-row"><span>鹤族</span><div><span class="rank-token crane-token">2 阶 <small>雨笠</small></span><span class="rank-token crane-token">3 阶 <small>枫匠</small></span></div><span></span></div><p class="ronin-note"><img src="art/ronin.png" alt=""> 浪人烟岚存活，独立获得一枚标记。</p></section>
+        <section class="reward-block"><h2>荣誉发放</h2><p>点数仅持有者可见。</p><table class="reward-table"><thead><tr><th>玩家</th><th>当轮结果</th><th>荣誉</th></tr></thead><tbody>
+          <tr><td>井月</td><td><span class="lotus-text">莲族 1 阶 · 存活</span></td><td>+1 枚</td></tr>
+          <tr><td>雨笠</td><td>鹤族 2 阶 · 存活</td><td>—</td></tr>
+          <tr><td>枫匠</td><td>鹤族 3 阶 · 存活</td><td>—</td></tr>
+          <tr><td>桥影</td><td>出局 · 身份未揭示</td><td>—</td></tr>
+          <tr><td>鹤鸣</td><td>出局 · 身份未揭示</td><td>+1 枚</td></tr>
+          <tr><td>烟岚</td><td><span class="ronin-text">浪人 · 存活</span></td><td>+1 枚</td></tr>
+          <tr class="my-reward"><td>你</td><td>莲族 2 阶 · 出局</td><td>+1 枚 <small>（3 点）</small></td></tr>
+        </tbody></table><button class="button primary" type="button" data-page="game">返回对局样稿 <span class="arrow" aria-hidden="true"></span></button></section>
+      </div>
+    </section>
+
+    <section class="page art-page" id="art" hidden aria-labelledby="art-title">
+      <div class="catalog-heading"><h1 id="art-title">夜行者图鉴</h1><p>剪纸叠影、纸纹与月色。以角色形象、中文名称和编号共同识别卡牌。</p></div>
+      <div class="catalog-grid">
+        <article class="ninja-card catalog-card spy-card"><div class="card-picture"><img src="art/spy.webp" alt="竹影间潜行的密探"><span class="card-rank">2</span></div><div class="card-text"><strong>密探</strong><span class="card-english">SPY</span><p>私下查看另一名玩家的阵营牌。</p></div></article>
+        <article class="ninja-card catalog-card mystic-card"><div class="card-picture"><img src="art/mystic.webp" alt="月下持印的秘术师"><span class="card-rank">3</span></div><div class="card-text"><strong>秘术师</strong><span class="card-english">MYSTIC</span><p>查看他人阵营牌和一张忍者牌。</p></div></article>
+        <article class="ninja-card catalog-card trickster-card"><div class="card-picture"><img src="art/trickster.webp" alt="被丝线牵动的两张面具"><span class="card-rank">1</span></div><div class="card-text"><strong>易形者</strong><span class="card-english">SHAPESHIFTER</span><p>查看两人的身份，可秘密交换。</p></div></article>
+        <article class="ninja-card catalog-card assassin-card"><div class="card-picture"><img src="art/assassin.webp" alt="紫色残月下出刀的盲刺客"><span class="card-rank">4</span></div><div class="card-text"><strong>盲刺客</strong><span class="card-english">BLIND ASSASSIN</span><p>直接指定玩家并尝试击杀。</p></div></article>
+        <article class="ninja-card catalog-card shinobi-card"><div class="card-picture"><img src="art/shinobi.webp" alt="蓝色月夜中持刀的影忍"><span class="card-rank">5</span></div><div class="card-text"><strong>影忍</strong><span class="card-english">SHINOBI</span><p>先看目标阵营牌，再决定是否击杀。</p></div></article>
+        <article class="ninja-card catalog-card special-card"><div class="card-picture"><img src="art/special.webp" alt="银色手里剑和圆形纸刻纹样"><span class="card-rank react-rank">反</span></div><div class="card-text"><strong>镜僧</strong><span class="card-english">MIRROR MONK</span><p>被盲刺客或影忍攻击时，反杀攻击者。</p></div></article>
+      </div>
+      <div class="house-catalog"><h2>秘密阵营牌</h2><div class="house-showcase"><article class="house-card lotus-card"><img src="art/lotus.png" alt="莲花状的莲族徽记"><strong>莲族</strong><span>LOTUS · 1 阶</span></article><article class="house-card crane-card"><img src="art/crane.png" alt="折纸飞鹤状的鹤族徽记"><strong>鹤族</strong><span>CRANE · 1 阶</span></article><article class="house-card ronin-card"><img src="art/ronin.png" alt="圆环与刀刃组成的浪人徽记"><strong>浪人</strong><span>RONIN</span></article><div class="catalog-notes"><h3>夜色之内，身份各异</h3><p>阵营使用独特徽记与颜色。所有公开座位图标保持中性，秘密身份在私有区域和规则允许的揭示界面中显示。</p><a class="text-button" href="../RULES.md">查看完整能力规则 <span class="arrow" aria-hidden="true"></span></a></div></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>忍者之夜 · 线上桌游设计稿</span><span>原创概念插画 · 数据与互动均为示例</span></footer>
+</body>
+</html>

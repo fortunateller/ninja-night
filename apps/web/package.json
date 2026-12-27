@@ -1,0 +1,7 @@
+{
+  "name": "@ninja-night/web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@ninja-night/protocol": "1.0.0" }
+}

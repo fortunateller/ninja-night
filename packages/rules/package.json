@@ -1,0 +1,8 @@
+{
+  "name": "@ninja-night/rules",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": { "@ninja-night/protocol": "1.0.0" }
+}
