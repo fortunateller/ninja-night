@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build --config apps/web/vite.config.ts && node scripts/build-server.mjs",
     "start": "node dist/server.mjs",
+    "package:windows": "npm run build && python scripts/windows/package.py",
     "test": "vitest run",
     "test:e2e": "node --import tsx scripts/e2e.mjs"
   },

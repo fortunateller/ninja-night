@@ -182,15 +182,15 @@ const random = () => {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
   return seed / 4294967296;
 };
-const server = await createGameServer({ database: ":memory:", rooms: { random } });
+const server = process.env.NINJA_E2E_URL ? null : await createGameServer({ database: ":memory:", rooms: { random } });
 let browser;
 try {
-  const url = await server.app.listen({ host: "127.0.0.1", port: 0 });
+  const url = process.env.NINJA_E2E_URL ?? await server.app.listen({ host: "127.0.0.1", port: 0 });
   browser = await chromium.launch({ executablePath: chrome, headless: true, chromiumSandbox: true });
   for (const size of sizes) await play(browser, url, size);
   assert.deepEqual(errors, []);
   console.log("已验证操作 " + [...seen].join("、"));
 } finally {
   await browser?.close();
-  await server.close();
+  await server?.close();
 }

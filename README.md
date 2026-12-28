@@ -4,7 +4,19 @@
 
 [游戏规则 v1.0](RULES.md) · [项目设计](DESIGN.md) · [正式卡牌插画](assets/art) · [MIT 许可证](LICENSE)
 
-## 启动游戏
+## Windows 单文件版
+
+[下载 NinjaNight.exe（Windows x64）](https://github.com/fortunateller/ninja-night/releases/latest/download/NinjaNight.exe)
+
+在 Windows 10 或 11 x64 上双击 `NinjaNight.exe`。程序内置 Node.js、联机服务和网页资源，首次运行会将运行时解压到 `%LOCALAPPDATA%\NinjaNight\runtime`，随后打开默认浏览器。只需房主运行程序，其他玩家可以直接使用浏览器。
+
+- 房主在网页中建房，把窗口中的局域网地址和房间码发给同一网络的朋友。若要分享邀请链接，请从局域网地址进入房间后复制链接。
+- 保持启动窗口运行。点击「停止服务」或关闭窗口即可退出。默认端口为 3000，可通过环境变量 `PORT` 修改。
+- 房间和对局数据保存在 `%LOCALAPPDATA%\NinjaNight\data\ninja-night.sqlite`。同一台电脑上重新启动后，通过原链接及浏览器会话可恢复对局。
+
+从源码构建 Windows 版需使用 Node.js 24 x64、Python 3 与 Pillow、Windows 的 .NET Framework 4.8 C# 编译器。运行 `npm ci` 后执行 `npm run package:windows`，生成 `release/NinjaNight.exe`。首次打包会下载对应版本的 Node.js 许可证。运行 `node scripts/windows/check.mjs` 可验证独立启动、会话恢复和四人浏览器对局。
+
+## 从源码启动游戏
 
 需要 Node.js 22.13 或更高版本，推荐 Node.js 24 LTS。在项目根目录执行以下命令。
 
